@@ -1,6 +1,8 @@
 package at.htlleonding.observerdemo;
 
 import at.htlleonding.observerdemo.model.Post;
+import at.htlleonding.observerdemo.notification.EmailNotifier;
+import at.htlleonding.observerdemo.notification.SmsNotifier;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -13,21 +15,18 @@ public class FaceConnect {
 
     private static final Logger logger = LogManager.getLogger(FaceConnect.class);
 
-    private final Map<UUID, Post> posts;
+    private final EmailNotifier emailNotifier = new EmailNotifier();
+    private final SmsNotifier smsNotifier = new SmsNotifier();
 
-    public FaceConnect() {
-        this.posts = new TreeMap<UUID, Post>();
-    }
+    private final Map<UUID, Post> posts= new TreeMap<UUID, Post>();;
 
     public void publishPost(Post post) {
         posts.put(post.getId(), post);
 
-        notifyAboutPost(post);
-    }
+        logger.info("Publishing post: {}", post);
 
-    private void notifyAboutPost(Post post) {
-        logger.info("send email for '{}'...", post.getSubject());
-        logger.info("send sms for '{}'...", post.getSubject());
+        emailNotifier.notifyByEmail(post);
+        smsNotifier.notifyBySms(post);
     }
 
     public Collection<Post> getPostsSortedByCreatedAt() {

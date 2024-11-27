@@ -16,9 +16,8 @@ public class Main {
 
         FaceConnect faceConnect = new FaceConnect();
 
-        Post post = new Post("My first post", "This is my very creative content for my first post!");
-
-        faceConnect.publishPost(post);
+        faceConnect.publishPost(new Post("My first post", "This is my very creative content for my first post!"));
+        faceConnect.publishPost(new Post("My second post", "This is my very creative content for my second post!"));
 
     }
 }

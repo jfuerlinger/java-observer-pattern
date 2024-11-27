@@ -49,4 +49,13 @@ public class Post implements  Comparable<Post>{
     public int compareTo(Post o) {
         return createdAt.compareTo(o.createdAt);
     }
+
+    @Override
+    public String toString() {
+        return "Post{" +
+                "subject='" + subject + '\'' +
+                ", content='" + content + '\'' +
+                ", createdAt=" + createdAt +
+                '}';
+    }
 }

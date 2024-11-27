@@ -36,5 +36,4 @@ build/
 
 ### Mac OS ###
 .DS_Store
-/logs/application-trace-20241124.log
-/logs/application-info-20241124.log
+/logs/application-*.log
